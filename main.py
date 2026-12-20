@@ -14,9 +14,19 @@ LINE = (
 )
 
 
+def validate(line):
+    """The gate: exactly one non-empty line, at most 200 characters."""
+    if not 1 <= len(line) <= 200:
+        raise ValueError(f"line must be 1-200 characters, got {len(line)}")
+    if "\n" in line or "\r" in line:
+        raise ValueError("line must be a single line")
+    if not line.strip():
+        raise ValueError("line must not be only white space")
+    return line
+
+
 def main():
-    assert 1 <= len(LINE) <= 200, len(LINE)
-    assert "\n" not in LINE
+    validate(LINE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
